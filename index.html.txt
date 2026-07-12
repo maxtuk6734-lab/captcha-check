@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузка...</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+
+        /* Кнопка-приманка */
+        #bait-btn {
+            padding: 15px 30px;
+            font-size: 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        /* Контейнер для скримера (скрыт по умолчанию) */
+        #scare-container {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            background-image: url('scary.jpg');  
+            background-size: cover;
+            background-position: center;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Приманка -->
+    <button id="bait-btn">Нажмите, чтобы подтвердить, что вы не робот</button>
+
+    <!-- Скрытый контейнер скримера -->
+    <div id="scare-container"></div>
+
+    <!-- Аудио элемент (подставь свой URL со звуком) -->
+    <!-- preload="auto" чтобы звук подгрузился заранее -->
+    <audio id="scream-audio" preload="auto">
+         <source src="scream.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const baitBtn = document.getElementById('bait-btn');
+            const scareContainer = document.getElementById('scare-container');
+            const audio = document.getElementById('scream-audio');
+
+            baitBtn.addEventListener('click', () => {
+                // Ставим громкость плеера на максимум (1.0 это 100%)
+                audio.volume = 1.0; 
+                
+                // Запускаем звук
+                audio.play().catch(e => console.error("Автоплей заблокирован:", e));
+
+                // Убираем кнопку и показываем картинку
+                baitBtn.style.display = 'none';
+                scareContainer.style.display = 'block';
+
+                // Опционально: можно сделать фуллскрин
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
